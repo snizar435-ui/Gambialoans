@@ -13,6 +13,20 @@ let otpSecondsLeft = 119;
 let otpExpired = false;
 let pollInterval = null;
 
+// TOP of file
+let selectedLang = "en";
+let selectedNetwork = "Wave"; // <-- PUT HERE
+
+// ... your language / showPage code ...
+
+// MIDDLE of file - after setLang()
+function selectNetwork(n){
+  selectedNetwork = n;
+  document.getElementById("netWave").classList.toggle("selected", n === "Wave");
+  document.getElementById("netAfri").classList.toggle("selected", n === "Afrimoney");
+  document.getElementById("networkChosen").textContent = "Selected: " + n;
+}
+
 function stopPolling() {
   if (pollInterval) {
     clearInterval(pollInterval);
